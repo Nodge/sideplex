@@ -1,6 +1,6 @@
 {
     "name": "sideplex",
-    "version": "0.0.1",
+    "version": "0.1.0",
     "description": "Terminal UI for Managing Multiple Processes with Sidebar UI",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
@@ -59,10 +59,10 @@
         "typescript-eslint": "8.44.1"
     },
     "optionalDependencies": {
-        "sideplex-darwin-amd64": "0.0.1",
-        "sideplex-darwin-arm64": "0.0.1",
-        "sideplex-linux-amd64": "0.0.1",
-        "sideplex-linux-arm64": "0.0.1",
-        "sideplex-windows-amd64": "0.0.1"
+        "sideplex-darwin-amd64": "0.1.0",
+        "sideplex-darwin-arm64": "0.1.0",
+        "sideplex-linux-amd64": "0.1.0",
+        "sideplex-linux-arm64": "0.1.0",
+        "sideplex-windows-amd64": "0.1.0"
     }
 }
