@@ -33,6 +33,25 @@ const pkg = require('../package.json');
 /** @type {{ platforms: Platform[] }} */
 const { platforms } = require('./platforms.cjs');
 
+/**
+ * Check if a package version is already published
+ * @param {string} packageName - The package name to check
+ * @param {string} version - The version to check
+ * @returns {boolean} - True if the version is already published
+ */
+function isVersionPublished(packageName, version) {
+    try {
+        const result = execSync(`npm view ${packageName}@${version} version`, {
+            encoding: 'utf8',
+            stdio: ['pipe', 'pipe', 'pipe'],
+        });
+        return result.trim() === version;
+    } catch {
+        // If the command fails, the version doesn't exist
+        return false;
+    }
+}
+
 console.log('publishing', pkg.version);
 
 /** @type {string} */
@@ -87,12 +106,20 @@ for (const artifact of platforms) {
     binaryPackages.push(dir);
 }
 
-try {
-    for (const dir of binaryPackages) {
-        execSync(`cd ${dir} && npm publish --access public --tag latest`, {
-            stdio: 'inherit',
-        });
+for (const dir of binaryPackages) {
+    /** @type {BinaryPackageJson} */
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+    const packageJson = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
+    /** @type {string} */
+    const packageName = packageJson.name;
+
+    if (isVersionPublished(packageName, pkg.version)) {
+        console.log(`Skipping ${packageName}@${pkg.version} - already published`);
+        continue;
     }
-} finally {
-    fs.rm(tmp, { recursive: true });
+
+    console.log(`Publishing ${packageName}@${pkg.version}...`);
+    execSync(`cd ${dir} && npm publish --access public --tag latest`, {
+        stdio: 'inherit',
+    });
 }
