@@ -2,20 +2,16 @@ import os from 'node:os';
 import path from 'node:path';
 
 /**
- * Gets the platform-specific binary name for the multiplexer executable.
+ * Gets the platform-specific binary package name for the multiplexer executable.
  *
- * @returns The binary name with platform and architecture suffix
+ * @returns The binary package name with platform and architecture suffix
  * @throws {Error} If the platform/architecture combination is unsupported
  *
  * @example
  * // On macOS ARM64
  * getBinaryName() // returns "multiplexer-darwin-arm64"
- *
- * @example
- * // On Windows AMD64
- * getBinaryName() // returns "multiplexer-windows-amd64.exe"
  */
-function getBinaryName() {
+function getBinaryPackageName() {
     const platform = os.platform();
     const arch = os.arch();
 
@@ -26,7 +22,7 @@ function getBinaryName() {
     } else if (platform === 'linux') {
         suffix = arch === 'arm64' ? '-linux-arm64' : '-linux-amd64';
     } else if (platform === 'win32') {
-        suffix = '-windows-amd64.exe';
+        suffix = '-windows-amd64';
     } else {
         throw new Error(`Unsupported platform: ${platform}/${arch}`);
     }
@@ -47,11 +43,21 @@ function getBinaryName() {
  * // Returns: "/path/to/package/bin/multiplexer-darwin-arm64"
  */
 export function getBinaryPath() {
-    const binaryName = getBinaryName();
+    const pkgName = getBinaryPackageName();
 
-    // Resolve the package directory by going up from the current module
-    // The built file is in dist/, so we need to go up one level to reach the package root
-    const pkgPath = path.join(__dirname, '..');
+    if (process.env.NODE_ENV !== 'production') {
+        const artifactsDir = path.join(__dirname, '../artifacts');
+        const platform = os.platform();
+        const binary = platform === 'win32' ? `${pkgName}.exe` : pkgName;
+        return path.join(artifactsDir, binary);
+    }
 
-    return path.join(pkgPath, 'bin', binaryName);
+    try {
+        return require.resolve(pkgName);
+    } catch {
+        console.error(
+            `It seems that your package manager failed to install the right version of the sideplex binary for your platform. You can try manually installing the "${pkgName}" package.`
+        );
+        process.exit(1);
+    }
 }

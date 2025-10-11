@@ -42,26 +42,26 @@ import { startSideplex } from 'sideplex';
 
 // Start with configuration
 await startSideplex({
-  panes: [
-    {
-      name: 'backend',
-      title: '🚀 API Server',
-      command: ['npm', 'run', 'dev'],
-      cwd: './backend',
-      autostart: true,
-      env: {
-        PORT: '8080',
-        NODE_ENV: 'development'
-      }
-    },
-    {
-      name: 'frontend',
-      title: '⚡ Web UI',
-      command: ['npm', 'run', 'dev'],
-      cwd: './frontend',
-      autostart: true
-    }
-  ]
+    panes: [
+        {
+            name: 'backend',
+            title: '🚀 API Server',
+            command: ['npm', 'run', 'dev'],
+            cwd: './backend',
+            autostart: true,
+            env: {
+                PORT: '8080',
+                NODE_ENV: 'development',
+            },
+        },
+        {
+            name: 'frontend',
+            title: '⚡ Web UI',
+            command: ['npm', 'run', 'dev'],
+            cwd: './frontend',
+            autostart: true,
+        },
+    ],
 });
 ```
 
@@ -72,6 +72,7 @@ await startSideplex({
 Starts a new multiplexer instance with the given configuration.
 
 **Parameters:**
+
 - `config` (optional): Configuration object specifying panes and options
 - `binaryPath` (optional): Custom path to the multiplexer binary
 
@@ -81,16 +82,16 @@ Starts a new multiplexer instance with the given configuration.
 
 ```typescript
 const result = await startSideplex({
-  panes: [
-    {
-      name: 'server',
-      command: ['node', 'server.js'],
-      title: 'Server',
-      cwd: './app',
-      autostart: true,
-      killable: false
-    }
-  ]
+    panes: [
+        {
+            name: 'server',
+            command: ['node', 'server.js'],
+            title: 'Server',
+            cwd: './app',
+            autostart: true,
+            killable: false,
+        },
+    ],
 });
 
 console.log(`Multiplexer exited with code: ${result.code}`);
@@ -104,7 +105,7 @@ Configuration object for initializing the multiplexer.
 
 ```typescript
 interface Config {
-  panes: PaneConfig[];
+    panes: PaneConfig[];
 }
 ```
 
@@ -114,26 +115,26 @@ Configuration for a single pane/command.
 
 ```typescript
 interface PaneConfig {
-  /** Unique identifier for the pane */
-  name: string;
-  
-  /** Command and arguments to execute */
-  command: string[];
-  
-  /** Optional display title (defaults to name) */
-  title?: string;
-  
-  /** Optional working directory */
-  cwd?: string;
-  
-  /** Optional environment variables */
-  env?: Record<string, string>;
-  
-  /** Whether to start automatically (default: true) */
-  autostart?: boolean;
-  
-  /** Whether the command can be killed (default: true) */
-  killable?: boolean;
+    /** Unique identifier for the pane */
+    name: string;
+
+    /** Command and arguments to execute */
+    command: string[];
+
+    /** Optional display title (defaults to name) */
+    title?: string;
+
+    /** Optional working directory */
+    cwd?: string;
+
+    /** Optional environment variables */
+    env?: Record<string, string>;
+
+    /** Whether to start automatically (default: true) */
+    autostart?: boolean;
+
+    /** Whether the command can be killed (default: true) */
+    killable?: boolean;
 }
 ```
 
@@ -143,11 +144,11 @@ Result of executing the multiplexer process.
 
 ```typescript
 interface ExecutionResult {
-  /** Exit code, or null if terminated by signal */
-  code: number | null;
-  
-  /** Signal that terminated the process, or null */
-  signal: NodeJS.Signals | null;
+    /** Exit code, or null if terminated by signal */
+    code: number | null;
+
+    /** Signal that terminated the process, or null */
+    signal: NodeJS.Signals | null;
 }
 ```
 

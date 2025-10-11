@@ -1,0 +1,4 @@
+packages:
+  - 'js'
+sharedWorkspaceLockfile: false
+autoInstallPeers: false
