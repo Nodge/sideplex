@@ -14,8 +14,7 @@
         "build:binaries": "node scripts/build-binaries.cjs",
         "lint": "eslint .",
         "fmt": "prettier --write . --log-level error",
-        "typecheck": "tsc --noEmit",
-        "version": "node scripts/update-optional-deps.cjs"
+        "typecheck": "tsc --noEmit"
     },
     "keywords": [
         "terminal",
