@@ -14,7 +14,7 @@ import (
 	"github.com/creack/pty"
 	"github.com/gdamore/tcell/v2"
 	"github.com/mattn/go-runewidth"
-	"github.com/nodge/multiplexer/internal/process"
+	"github.com/nodge/sideplex/internal/process"
 )
 
 type (

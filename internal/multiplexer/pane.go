@@ -3,8 +3,8 @@ package multiplexer
 import (
 	"os/exec"
 
-	"github.com/nodge/multiplexer/internal/process"
-	tcellterm "github.com/nodge/multiplexer/internal/tcell-term"
+	"github.com/nodge/sideplex/internal/process"
+	tcellterm "github.com/nodge/sideplex/internal/tcell-term"
 )
 
 // Pane represents a terminal process with its associated state and virtual terminal

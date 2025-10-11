@@ -21,7 +21,7 @@ export interface ExecutionResult {
  * @param binaryPath - Optional path to the multiplexer binary
  * @returns Promise that resolves when multiplexer finishes
  */
-export async function startMultiplexer(config?: Config, binaryPath?: string): Promise<ExecutionResult> {
+export async function startSideplex(config?: Config, binaryPath?: string): Promise<ExecutionResult> {
     const executablePath = binaryPath ?? getBinaryPath();
 
     if (!fs.existsSync(executablePath)) {

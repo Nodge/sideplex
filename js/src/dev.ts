@@ -1,6 +1,6 @@
-import { startMultiplexer } from './multiplexer';
+import { startSideplex } from './sideplex';
 
-startMultiplexer({
+startSideplex({
     panes: [
         {
             name: 'top',
@@ -16,6 +16,6 @@ startMultiplexer({
         process.exit(result.code ?? 0);
     })
     .catch((error: unknown) => {
-        console.error('Error starting multiplexer:', error);
+        console.error('Error starting sideplex:', error);
         process.exit(1);
     });

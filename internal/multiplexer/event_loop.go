@@ -8,8 +8,8 @@ import (
 	"syscall"
 
 	"github.com/gdamore/tcell/v2"
-	"github.com/nodge/multiplexer/internal/process"
-	tcellterm "github.com/nodge/multiplexer/internal/tcell-term"
+	"github.com/nodge/sideplex/internal/process"
+	tcellterm "github.com/nodge/sideplex/internal/tcell-term"
 )
 
 // Represents a request to create or manage a terminal process

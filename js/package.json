@@ -1,18 +1,17 @@
 {
-    "name": "cli-multiplexer",
-    "version": "0.0.0",
-    "description": "A Node.js wrapper for the CLI multiplexer terminal application",
+    "name": "sideplex",
+    "version": "0.0.1",
+    "description": "Terminal UI for Managing Multiple Processes with Sidebar UI",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
     "bin": {
-        "cli-multiplexer": "bin/run.cjs"
+        "sideplex": "bin/run.cjs"
     },
     "scripts": {
         "start": "tsx src/dev.ts",
         "build": "tsup",
         "build:binaries": "node scripts/build-binaries.cjs",
         "build:all": "pnpm run build:binaries && pnpm run build",
-        "prepublishOnly": "pnpm run build:all",
         "lint": "eslint .",
         "fmt": "prettier --write . --log-level error",
         "typecheck": "tsc --noEmit",
@@ -25,17 +24,18 @@
         "cli",
         "tui",
         "process",
-        "pane"
+        "pane",
+        "sidebar"
     ],
     "author": "Maksim Zemskov <maxaz74@gmail.com>",
     "license": "MIT",
     "bugs": {
-        "url": "https://github.com/nodge/cli-multiplexer/issues"
+        "url": "https://github.com/nodge/sideplex/issues"
     },
-    "homepage": "https://github.com/nodge/cli-multiplexer",
+    "homepage": "https://github.com/nodge/sideplex",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/nodge/cli-multiplexer.git"
+        "url": "git+https://github.com/nodge/sideplex.git"
     },
     "files": [
         "dist/",

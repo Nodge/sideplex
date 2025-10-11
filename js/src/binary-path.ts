@@ -31,7 +31,7 @@ function getBinaryName() {
         throw new Error(`Unsupported platform: ${platform}/${arch}`);
     }
 
-    return `multiplexer${suffix}`;
+    return `sideplex${suffix}`;
 }
 
 /**

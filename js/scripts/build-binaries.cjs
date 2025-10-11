@@ -15,7 +15,7 @@ const platforms = [
 const projectRoot = path.resolve(__dirname, '../..');
 const jsRoot = path.resolve(__dirname, '..');
 const binDir = path.join(jsRoot, 'bin');
-const cmdDir = path.join(projectRoot, 'cmd', 'multiplexer');
+const cmdDir = path.join(projectRoot, 'cmd', 'sideplex');
 
 console.log('Building Go binaries for multiple platforms...');
 
@@ -26,7 +26,7 @@ if (!fs.existsSync(binDir)) {
 
 // Build for each platform
 for (const platform of platforms) {
-    const outputName = `multiplexer${platform.suffix}`;
+    const outputName = `sideplex${platform.suffix}`;
     const outputPath = path.join(binDir, outputName);
 
     console.log(`Building for ${platform.goos}/${platform.goarch}...`);

@@ -1,4 +1,4 @@
-module github.com/nodge/multiplexer
+module github.com/nodge/sideplex
 
 go 1.24.5
 

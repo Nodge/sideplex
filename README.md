@@ -1,4 +1,4 @@
-# Console UI Multiplexer
+# Terminal UI for Managing Multiple Processes with Sidebar UI
 
 A terminal multiplexer with a sidebar-based TUI interface. It manages multiple terminal processes in separate panes, allowing users to switch between them and interact with each process independently.
 
@@ -15,13 +15,25 @@ A terminal multiplexer with a sidebar-based TUI interface. It manages multiple t
 
 ## Installation
 
+### Using go install
+
+```bash
+# Install directly from GitHub
+go install github.com/nodge/sideplex/cmd/sideplex@latest
+
+# The binary will be installed to $GOPATH/bin (usually ~/go/bin)
+# Make sure $GOPATH/bin is in your PATH
+```
+
+### Building from Source
+
 ```bash
 # Clone the repository
-git clone https://github.com/nodge/multiplexer.git
-cd multiplexer
+git clone https://github.com/nodge/sideplex.git
+cd sideplex
 
-# Build the multiplexer
-go build ./cmd/multiplexer
+# Build the sideplex
+go build ./cmd/sideplex
 ```
 
 ## Usage
@@ -29,11 +41,11 @@ go build ./cmd/multiplexer
 ### Command Line Arguments
 
 ```bash
-# Run the multiplexer with multiple commands
-./multiplexer --cmd "ls -la" --cmd "echo Hello, World"
+# Run the sideplex with multiple commands
+./sideplex --cmd "ls -la" --cmd "echo Hello, World"
 
 # Run more complex commands
-./multiplexer --cmd "top" --cmd "tail -f /var/log/system.log" --cmd "htop"
+./sideplex --cmd "top" --cmd "tail -f /var/log/system.log" --cmd "htop"
 ```
 
 ### Configuration Files
@@ -42,12 +54,12 @@ The multiplexer supports configuration files in JSON and YAML formats for more a
 
 ```bash
 # Load configuration from a file (format auto-detected by extension)
-./multiplexer --config config.json
-./multiplexer --config config.yaml
+./sideplex --config config.json
+./sideplex --config config.yaml
 
 # Load configuration from stdin
-cat config.json | ./multiplexer --stdin
-echo '{"commands":[...]}' | ./multiplexer --stdin --format json
+cat config.json | ./sideplex --stdin
+echo '{"commands":[...]}' | ./sideplex --stdin --format json
 ```
 #### Configuration File Options
 
@@ -125,3 +137,18 @@ The multiplexer uses:
 - Virtual terminal emulation for command output
 
 Each command runs in its own pseudo-terminal, and the output is captured and displayed in the UI. The multiplexer handles keyboard and mouse input, and routes it to the appropriate command.
+
+## Acknowledgments
+
+This project builds upon excellent open-source libraries:
+
+- **[tcell](https://github.com/gdamore/tcell)** - Terminal UI library
+- **[tcell-term](https://git.sr.ht/~rockorager/tcell-term)** - Virtual terminal emulator for tcell
+- **[pty](https://github.com/creack/pty)** - PTY interface for Go
+- **[sst](https://github.com/sst/sst)** - Full-stack application framework whose multiplexer UI design was adapted for this project
+
+Special thanks to the authors and contributors of these projects for their invaluable work.
+
+## License
+
+MIT

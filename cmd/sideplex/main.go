@@ -8,9 +8,9 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/nodge/multiplexer/internal/config"
-	"github.com/nodge/multiplexer/internal/multiplexer"
-	"github.com/nodge/multiplexer/internal/process"
+	"github.com/nodge/sideplex/internal/config"
+	"github.com/nodge/sideplex/internal/multiplexer"
+	"github.com/nodge/sideplex/internal/process"
 )
 
 func main() {

@@ -6,7 +6,7 @@ yarn-error.log*
 
 # Build output
 dist/
-bin/multiplexer-*
+bin/sideplex-*
 *.tsbuildinfo
 
 # Coverage reports
