@@ -1,0 +1,20 @@
+{
+    "name": "sideplex-releaser",
+    "private": true,
+    "scripts": {
+        "changeset": "changeset add",
+        "build": "cd js && pnpm run build",
+        "publish": "pnpm exec changeset publish",
+        "release-binaries": "cd js && node scripts/release-binaries.cjs",
+        "ci:version": "pnpm exec changeset version",
+        "ci:release": "pnpm run build && pnpm run publish && pnpm run release-binaries"
+    },
+    "engines": {
+        "node": ">=14.0.0"
+    },
+    "packageManager": "pnpm@10.18.2",
+    "devDependencies": {
+        "@changesets/changelog-github": "0.5.1",
+        "@changesets/cli": "2.29.7"
+    }
+}

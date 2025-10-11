@@ -8,35 +8,51 @@ importers:
     .:
         devDependencies:
             '@eslint/js':
-                specifier: ^9.36.0
+                specifier: 9.36.0
                 version: 9.36.0
             '@types/eslint':
-                specifier: ^9.6.1
+                specifier: 9.6.1
                 version: 9.6.1
             '@types/node':
                 specifier: 24.5.2
                 version: 24.5.2
             eslint:
-                specifier: ^9.36.0
+                specifier: 9.36.0
                 version: 9.36.0
             globals:
-                specifier: ^16.4.0
+                specifier: 16.4.0
                 version: 16.4.0
             prettier:
                 specifier: 3.6.2
                 version: 3.6.2
             tsup:
-                specifier: ^8.5.0
+                specifier: 8.5.0
                 version: 8.5.0(tsx@4.20.6)(typescript@5.9.2)
             tsx:
-                specifier: ^4.20.6
+                specifier: 4.20.6
                 version: 4.20.6
             typescript:
                 specifier: 5.9.2
                 version: 5.9.2
             typescript-eslint:
-                specifier: ^8.44.1
+                specifier: 8.44.1
                 version: 8.44.1(eslint@9.36.0)(typescript@5.9.2)
+        optionalDependencies:
+            sideplex-darwin-amd64:
+                specifier: 0.0.1
+                version: 0.0.1
+            sideplex-darwin-arm64:
+                specifier: 0.0.1
+                version: 0.0.1
+            sideplex-linux-amd64:
+                specifier: 0.0.1
+                version: 0.0.1
+            sideplex-linux-arm64:
+                specifier: 0.0.1
+                version: 0.0.1
+            sideplex-windows-amd64:
+                specifier: 0.0.1
+                version: 0.0.1
 
 packages:
     '@esbuild/aix-ppc64@0.25.10':
@@ -1610,6 +1626,46 @@ packages:
             }
         engines: { node: '>=8' }
 
+    sideplex-darwin-amd64@0.0.1:
+        resolution:
+            {
+                integrity: sha512-WH4plckZRMUOBk8uKeOJkz686kakocCRDzVemS/NVMOSWxHteOaIRtvjnzCw6FMAk7K1EkPO8YkbP+vNnw6RWg==,
+            }
+        cpu: [x64]
+        os: [darwin]
+
+    sideplex-darwin-arm64@0.0.1:
+        resolution:
+            {
+                integrity: sha512-XK7F8sS6u/q4PC0d7UOviN2w9el6qPkdSlpMTvsMKJtb1ABhhzxJ9LaG/KU8Q6ul1rMZaZ6AqgKqsa8yoPnFUg==,
+            }
+        cpu: [arm64]
+        os: [darwin]
+
+    sideplex-linux-amd64@0.0.1:
+        resolution:
+            {
+                integrity: sha512-YFnoD/31jqO2/PwLvOB3AYUOoQ4ibJmLeMIBNKKwp++V1Fy9/BaBkDFxwgS6OC/F4u8oUYcIqclL1PzqRM063Q==,
+            }
+        cpu: [x64]
+        os: [linux]
+
+    sideplex-linux-arm64@0.0.1:
+        resolution:
+            {
+                integrity: sha512-MLh3KP4MYVaWQj7cviGMQIflMRHW2lTwriW9CqN4v2dkmNNkBoQ13c8R6qJtltPRUrI64375O9yYeTAoCjOUJg==,
+            }
+        cpu: [arm64]
+        os: [linux]
+
+    sideplex-windows-amd64@0.0.1:
+        resolution:
+            {
+                integrity: sha512-5GC2m+cVvPp2AUMiPEFmpe+yg48FV9BuvcG0BhBXKk7RJ/BZib76PCQ8a9bIm4OoAeWCZ4Is+NRMHDNr9qszww==,
+            }
+        cpu: [x64]
+        os: [win32]
+
     signal-exit@4.1.0:
         resolution:
             {
@@ -2693,6 +2749,21 @@ snapshots:
             shebang-regex: 3.0.0
 
     shebang-regex@3.0.0: {}
+
+    sideplex-darwin-amd64@0.0.1:
+        optional: true
+
+    sideplex-darwin-arm64@0.0.1:
+        optional: true
+
+    sideplex-linux-amd64@0.0.1:
+        optional: true
+
+    sideplex-linux-arm64@0.0.1:
+        optional: true
+
+    sideplex-windows-amd64@0.0.1:
+        optional: true
 
     signal-exit@4.1.0: {}
 

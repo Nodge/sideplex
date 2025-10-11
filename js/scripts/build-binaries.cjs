@@ -1,33 +1,46 @@
 #!/usr/bin/env node
 
+/**
+ * @typedef {Object} Platform
+ * @property {string} goos - Go OS name (darwin, linux, windows)
+ * @property {string} goarch - Go architecture (amd64, arm64, 386)
+ * @property {string} suffix - Binary suffix for the platform
+ * @property {string} extension - File extension (empty string or .exe)
+ */
+
 const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
-const platforms = [
-    { goos: 'darwin', goarch: 'amd64', suffix: '-darwin-amd64' },
-    { goos: 'darwin', goarch: 'arm64', suffix: '-darwin-arm64' },
-    { goos: 'linux', goarch: 'amd64', suffix: '-linux-amd64' },
-    { goos: 'linux', goarch: 'arm64', suffix: '-linux-arm64' },
-    { goos: 'windows', goarch: 'amd64', suffix: '-windows-amd64.exe' },
-];
+/** @type {{ platforms: Platform[] }} */
+const { platforms } = require('./platforms.cjs');
 
+/** @type {string} */
 const projectRoot = path.resolve(__dirname, '../..');
+
+/** @type {string} */
 const jsRoot = path.resolve(__dirname, '..');
-const binDir = path.join(jsRoot, 'bin');
+
+/** @type {string} */
+const artifactsDir = path.join(jsRoot, 'artifacts');
+
+/** @type {string} */
 const cmdDir = path.join(projectRoot, 'cmd', 'sideplex');
 
 console.log('Building Go binaries for multiple platforms...');
 
 // Ensure bin directory exists
-if (!fs.existsSync(binDir)) {
-    fs.mkdirSync(binDir, { recursive: true });
+if (!fs.existsSync(artifactsDir)) {
+    fs.mkdirSync(artifactsDir, { recursive: true });
 }
 
 // Build for each platform
 for (const platform of platforms) {
-    const outputName = `sideplex${platform.suffix}`;
-    const outputPath = path.join(binDir, outputName);
+    /** @type {string} */
+    const outputName = `sideplex${platform.suffix}${platform.extension}`;
+
+    /** @type {string} */
+    const outputPath = path.join(artifactsDir, outputName);
 
     console.log(`Building for ${platform.goos}/${platform.goarch}...`);
 

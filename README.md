@@ -138,6 +138,10 @@ The multiplexer uses:
 
 Each command runs in its own pseudo-terminal, and the output is captured and displayed in the UI. The multiplexer handles keyboard and mouse input, and routes it to the appropriate command.
 
+## Contributing
+
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+
 ## Acknowledgments
 
 This project builds upon excellent open-source libraries:

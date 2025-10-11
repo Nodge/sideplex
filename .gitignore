@@ -1,5 +1,8 @@
-_example
 todo.md
+node_modules
+coverage.out
+coverage.html
+sideplex
 
 # osx
 .DS_Store
