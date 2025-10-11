@@ -6,8 +6,9 @@
         "build": "cd js && pnpm run build",
         "publish": "pnpm exec changeset publish",
         "release-binaries": "cd js && node scripts/release-binaries.cjs",
-        "ci:version": "pnpm exec changeset version && cd js && node scripts/update-optional-deps.cjs",
-        "ci:release": "pnpm run build && pnpm run publish && pnpm run release-binaries"
+        "update-optional-deps": "cd js && node scripts/update-optional-deps.cjs",
+        "ci:version": "pnpm exec changeset version",
+        "ci:release": "pnpm run build && pnpm run update-optional-deps && pnpm run publish && pnpm run release-binaries"
     },
     "engines": {
         "node": ">=14.0.0"

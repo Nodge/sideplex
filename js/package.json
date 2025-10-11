@@ -58,11 +58,5 @@
         "typescript": "5.9.2",
         "typescript-eslint": "8.44.1"
     },
-    "optionalDependencies": {
-        "sideplex-darwin-amd64": "0.1.0",
-        "sideplex-darwin-arm64": "0.1.0",
-        "sideplex-linux-amd64": "0.1.0",
-        "sideplex-linux-arm64": "0.1.0",
-        "sideplex-windows-amd64": "0.1.0"
-    }
+    "optionalDependencies": {}
 }
