@@ -1,0 +1,62 @@
+{
+    "name": "cli-multiplexer",
+    "version": "0.0.0",
+    "description": "A Node.js wrapper for the CLI multiplexer terminal application",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "bin": {
+        "cli-multiplexer": "bin/run.cjs"
+    },
+    "scripts": {
+        "start": "tsx src/dev.ts",
+        "build": "tsup",
+        "build:binaries": "node scripts/build-binaries.cjs",
+        "build:all": "pnpm run build:binaries && pnpm run build",
+        "prepublishOnly": "pnpm run build:all",
+        "lint": "eslint .",
+        "fmt": "prettier --write . --log-level error",
+        "typecheck": "tsc --noEmit",
+        "changeset": "changeset add",
+        "ci:release": "pnpm run build && pnpm exec changeset publish"
+    },
+    "keywords": [
+        "terminal",
+        "multiplexer",
+        "cli",
+        "tui",
+        "process",
+        "pane"
+    ],
+    "author": "Maksim Zemskov <maxaz74@gmail.com>",
+    "license": "MIT",
+    "bugs": {
+        "url": "https://github.com/nodge/cli-multiplexer/issues"
+    },
+    "homepage": "https://github.com/nodge/cli-multiplexer",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/nodge/cli-multiplexer.git"
+    },
+    "files": [
+        "dist/",
+        "bin/",
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE"
+    ],
+    "engines": {
+        "node": ">=14.0.0"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.36.0",
+        "@types/eslint": "^9.6.1",
+        "@types/node": "24.5.2",
+        "eslint": "^9.36.0",
+        "globals": "^16.4.0",
+        "prettier": "3.6.2",
+        "tsup": "^8.5.0",
+        "tsx": "^4.20.6",
+        "typescript": "5.9.2",
+        "typescript-eslint": "^8.44.1"
+    }
+}
